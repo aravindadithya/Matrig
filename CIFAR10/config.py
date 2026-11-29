@@ -16,6 +16,10 @@ def one_hot_collate(batch):
     return torch.stack(images), targets
 
 
+def flatten_image(image):
+    return image.flatten()
+
+
 def get_loaders(batch_size=128, seed=123, data_dir=None):
     if data_dir is None:
         data_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
@@ -26,12 +30,12 @@ def get_loaders(batch_size=128, seed=123, data_dir=None):
         transforms.RandomHorizontalFlip(),
         transforms.ToTensor(),
         transforms.Normalize((0.4914, 0.4822, 0.4465), (0.2470, 0.2435, 0.2616)),
-        transforms.Lambda(lambda x: x.flatten()),
+        transforms.Lambda(flatten_image),
     ])
     eval_transform = transforms.Compose([
         transforms.ToTensor(),
         transforms.Normalize((0.4914, 0.4822, 0.4465), (0.2470, 0.2435, 0.2616)),
-        transforms.Lambda(lambda x: x.flatten()),
+        transforms.Lambda(flatten_image),
     ])
 
     full_train = datasets.CIFAR10(data_dir, train=True, download=True, transform=eval_transform)
